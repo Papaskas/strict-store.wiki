@@ -1,14 +1,10 @@
-[**strict-store v4.0.0**](../README.md)
-
-***
-
-[strict-store](../globals.md) / StoreType
+[strict-store](../wiki/globals) / StoreType
 
 # Type Alias: StoreType
 
 > **StoreType** = `"local"` \| `"session"`
 
-Defined in: [types.ts:96](https://github.com/Papaskas/strict-store/blob/500c6b5a1b794f9f3a9c3805e57cc852ac2327db/src/types.ts#L96)
+Defined in: [types.ts:96](https://github.com/Papaskas/strict-store/blob/fb27eb46b13307a9512249d446c55a9481b989c0/src/types.ts#L96)
 
 Specifies the type of web storage to use for persistence.
 
@@ -35,4 +31,4 @@ Uses `sessionStorage` for temporary storage:
 ## See
 
  - [MDN Web Storage API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API)
- - [createKey](../functions/createKey.md) for usage with store keys
+ - [createKey](../wiki/Function.createKey) for usage with store keys

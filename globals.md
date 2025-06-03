@@ -1,21 +1,17 @@
-[**strict-store v4.0.0**](README.md)
-
-***
-
 # strict-store v4.0.0
 
 ## Classes
 
-- [StrictStore](classes/StrictStore.md)
+- [StrictStore](../wiki/Class.StrictStore)
 
 ## Type Aliases
 
-- [BasicPersistable](type-aliases/BasicPersistable.md)
-- [ExtendedPersistable](type-aliases/ExtendedPersistable.md)
-- [Persistable](type-aliases/Persistable.md)
-- [StoreKey](type-aliases/StoreKey.md)
-- [StoreType](type-aliases/StoreType.md)
+- [BasicPersistable](../wiki/TypeAlias.BasicPersistable)
+- [ExtendedPersistable](../wiki/TypeAlias.ExtendedPersistable)
+- [Persistable](../wiki/TypeAlias.Persistable)
+- [StoreKey](../wiki/TypeAlias.StoreKey)
+- [StoreType](../wiki/TypeAlias.StoreType)
 
 ## Functions
 
-- [createKey](functions/createKey.md)
+- [createKey](../wiki/Function.createKey)

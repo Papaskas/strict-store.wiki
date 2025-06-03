@@ -1,14 +1,10 @@
-[**strict-store v4.0.0**](../README.md)
-
-***
-
-[strict-store](../globals.md) / createKey
+[strict-store](../wiki/globals) / createKey
 
 # Function: createKey()
 
-> **createKey**\<`T`\>(`ns`, `name`, `storeType`): [`StoreKey`](../type-aliases/StoreKey.md)\<`T`\>
+> **createKey**\<`T`\>(`ns`, `name`, `storeType`): [`StoreKey`](../wiki/TypeAlias.StoreKey)\<`T`\>
 
-Defined in: [strict-store.ts:509](https://github.com/Papaskas/strict-store/blob/500c6b5a1b794f9f3a9c3805e57cc852ac2327db/src/strict-store.ts#L509)
+Defined in: [strict-store.ts:509](https://github.com/Papaskas/strict-store/blob/fb27eb46b13307a9512249d446c55a9481b989c0/src/strict-store.ts#L509)
 
 Creates a type-safe store name object for use with strictStore.
 
@@ -16,7 +12,7 @@ Creates a type-safe store name object for use with strictStore.
 
 ### T
 
-`T` *extends* [`Persistable`](../type-aliases/Persistable.md)
+`T` *extends* [`Persistable`](../wiki/TypeAlias.Persistable)
 
 Type of the stored value, must extend `Persistable`
 
@@ -36,7 +32,7 @@ Unique identifier within the ns
 
 ### storeType
 
-[`StoreType`](../type-aliases/StoreType.md) = `'local'`
+[`StoreType`](../wiki/TypeAlias.StoreType) = `'local'`
 
 Determines which Web Storage API to use:
                  - 'local': Uses `localStorage`
@@ -44,7 +40,7 @@ Determines which Web Storage API to use:
 
 ## Returns
 
-[`StoreKey`](../type-aliases/StoreKey.md)\<`T`\>
+[`StoreKey`](../wiki/TypeAlias.StoreKey)\<`T`\>
 
 A frozen `StoreKey<T>` object with strict type information
 
@@ -55,4 +51,4 @@ A frozen `StoreKey<T>` object with strict type information
 
 ## See
 
-[StrictStore](../classes/StrictStore.md) for usage examples with storage methods
+[StrictStore](../wiki/Class.StrictStore) for usage examples with storage methods
