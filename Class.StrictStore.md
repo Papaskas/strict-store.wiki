@@ -2,7 +2,7 @@
 
 # Class: StrictStore
 
-Defined in: [strict-store.ts:15](https://github.com/Papaskas/strict-store/blob/fb27eb46b13307a9512249d446c55a9481b989c0/src/strict-store.ts#L15)
+Defined in: [strict-store.ts:15](https://github.com/Papaskas/strict-store/blob/dd56db97870b7157558ceb43a3361637760cee01/src/strict-store.ts#L15)
 
 A type-safe wrapper around localStorage and sessionStorage
 
@@ -17,7 +17,7 @@ const theme: 'light' | 'dark' | null = StrictStore.get(name); // Return the lite
 
 > `static` **clear**(`ns?`): `void`
 
-Defined in: [strict-store.ts:479](https://github.com/Papaskas/strict-store/blob/fb27eb46b13307a9512249d446c55a9481b989c0/src/strict-store.ts#L479)
+Defined in: [strict-store.ts:479](https://github.com/Papaskas/strict-store/blob/dd56db97870b7157558ceb43a3361637760cee01/src/strict-store.ts#L479)
 
 Clears all **strict-store managed** items from localStorage and sessionStorage.
 
@@ -50,7 +50,7 @@ it only works in StrictStore
 
 > `static` **forEach**(`callback`, `ns?`): `void`
 
-Defined in: [strict-store.ts:267](https://github.com/Papaskas/strict-store/blob/fb27eb46b13307a9512249d446c55a9481b989c0/src/strict-store.ts#L267)
+Defined in: [strict-store.ts:267](https://github.com/Papaskas/strict-store/blob/dd56db97870b7157558ceb43a3361637760cee01/src/strict-store.ts#L267)
 
 Iterates over all strictStore-managed key-value pairs and executes a callback for each.
 
@@ -87,7 +87,7 @@ strictStore.forEach((key, value, storageType) => {
 
 > `static` **get**\<`T`\>(`key`): `null` \| `T`
 
-Defined in: [strict-store.ts:46](https://github.com/Papaskas/strict-store/blob/fb27eb46b13307a9512249d446c55a9481b989c0/src/strict-store.ts#L46)
+Defined in: [strict-store.ts:46](https://github.com/Papaskas/strict-store/blob/dd56db97870b7157558ceb43a3361637760cee01/src/strict-store.ts#L46)
 
 Retrieves a value from storage.
 
@@ -137,7 +137,7 @@ const theme: 'light' | 'dark' | null = strictStore.get(themeKey);
 
 > `static` **getAll**(`ns?`): `object`[]
 
-Defined in: [strict-store.ts:105](https://github.com/Papaskas/strict-store/blob/fb27eb46b13307a9512249d446c55a9481b989c0/src/strict-store.ts#L105)
+Defined in: [strict-store.ts:105](https://github.com/Papaskas/strict-store/blob/dd56db97870b7157558ceb43a3361637760cee01/src/strict-store.ts#L105)
 
 Retrieves all stored key-value pairs from both localStorage and sessionStorage that belong to strictStore.
 If a namespace is provided, only keys with the 'strict-store/[ns]:' prefix are included.
@@ -184,7 +184,7 @@ userItems.forEach(({ key, value }) => {
 
 > `static` **has**(`key`): `boolean`
 
-Defined in: [strict-store.ts:426](https://github.com/Papaskas/strict-store/blob/fb27eb46b13307a9512249d446c55a9481b989c0/src/strict-store.ts#L426)
+Defined in: [strict-store.ts:426](https://github.com/Papaskas/strict-store/blob/dd56db97870b7157558ceb43a3361637760cee01/src/strict-store.ts#L426)
 
 Checks if a name exists in storage.
 
@@ -222,7 +222,7 @@ const exists: boolean[] = strictStore.has([themeKey, anotherKey]);
 
 > `static` **has**(`key`): `boolean`[]
 
-Defined in: [strict-store.ts:427](https://github.com/Papaskas/strict-store/blob/fb27eb46b13307a9512249d446c55a9481b989c0/src/strict-store.ts#L427)
+Defined in: [strict-store.ts:427](https://github.com/Papaskas/strict-store/blob/dd56db97870b7157558ceb43a3361637760cee01/src/strict-store.ts#L427)
 
 Checks if a name exists in storage.
 
@@ -262,7 +262,7 @@ const exists: boolean[] = strictStore.has([themeKey, anotherKey]);
 
 > `static` **merge**\<`T`\>(`key`, `partial`): `void`
 
-Defined in: [strict-store.ts:227](https://github.com/Papaskas/strict-store/blob/fb27eb46b13307a9512249d446c55a9481b989c0/src/strict-store.ts#L227)
+Defined in: [strict-store.ts:227](https://github.com/Papaskas/strict-store/blob/dd56db97870b7157558ceb43a3361637760cee01/src/strict-store.ts#L227)
 
 Merges a partial value into an existing object stored under the specified key.
 
@@ -312,7 +312,7 @@ strictStore.merge(userKey, { name: 'Alex' });
 
 > `static` **onChange**(`callback`, `target?`): () => `void`
 
-Defined in: [strict-store.ts:309](https://github.com/Papaskas/strict-store/blob/fb27eb46b13307a9512249d446c55a9481b989c0/src/strict-store.ts#L309)
+Defined in: [strict-store.ts:309](https://github.com/Papaskas/strict-store/blob/dd56db97870b7157558ceb43a3361637760cee01/src/strict-store.ts#L309)
 
 Subscribes to changes of strictStore-managed keys in localStorage/sessionStorage.
 
@@ -373,7 +373,7 @@ https://developer.mozilla.org/en-US/docs/Web/API/Window/storage_event
 
 > `static` **pick**\<`K`\>(`keys`): \{ \[I in string \| number \| symbol\]: K\[I\<I\>\] extends StoreKey\<T\> ? null \| T : never \}
 
-Defined in: [strict-store.ts:71](https://github.com/Papaskas/strict-store/blob/fb27eb46b13307a9512249d446c55a9481b989c0/src/strict-store.ts#L71)
+Defined in: [strict-store.ts:71](https://github.com/Papaskas/strict-store/blob/dd56db97870b7157558ceb43a3361637760cee01/src/strict-store.ts#L71)
 
 Retrieves values from storage for a tuple of keys, preserving the type for each key.
 
@@ -414,7 +414,7 @@ const [theme, lang] = strictStore.pick([themeKey, langKey]);
 
 > `static` **remove**(`keys`): `void`
 
-Defined in: [strict-store.ts:398](https://github.com/Papaskas/strict-store/blob/fb27eb46b13307a9512249d446c55a9481b989c0/src/strict-store.ts#L398)
+Defined in: [strict-store.ts:398](https://github.com/Papaskas/strict-store/blob/dd56db97870b7157558ceb43a3361637760cee01/src/strict-store.ts#L398)
 
 Removes a name-value pair from storage.
 
@@ -453,7 +453,7 @@ strictStore.remove([themeKey, ...]);
 
 > `static` **save**\<`T`\>(`key`, `value`): `void`
 
-Defined in: [strict-store.ts:170](https://github.com/Papaskas/strict-store/blob/fb27eb46b13307a9512249d446c55a9481b989c0/src/strict-store.ts#L170)
+Defined in: [strict-store.ts:170](https://github.com/Papaskas/strict-store/blob/dd56db97870b7157558ceb43a3361637760cee01/src/strict-store.ts#L170)
 
 Saves a value to storage with automatic serialization.
 
@@ -501,7 +501,7 @@ strictStore.save(themeKey, 'dark');
 
 > `static` **saveMany**\<`Pairs`\>(`entries`): `void`
 
-Defined in: [strict-store.ts:190](https://github.com/Papaskas/strict-store/blob/fb27eb46b13307a9512249d446c55a9481b989c0/src/strict-store.ts#L190)
+Defined in: [strict-store.ts:190](https://github.com/Papaskas/strict-store/blob/dd56db97870b7157558ceb43a3361637760cee01/src/strict-store.ts#L190)
 
 Saves multiple key-value pairs to storage with automatic serialization.
 
@@ -538,7 +538,7 @@ StrictStore.saveMany([
 
 > `static` **size**(`ns?`): `number`
 
-Defined in: [strict-store.ts:460](https://github.com/Papaskas/strict-store/blob/fb27eb46b13307a9512249d446c55a9481b989c0/src/strict-store.ts#L460)
+Defined in: [strict-store.ts:460](https://github.com/Papaskas/strict-store/blob/dd56db97870b7157558ceb43a3361637760cee01/src/strict-store.ts#L460)
 
 Gets the total number of items in localStorage + sessionStorage, but **only from strict-store**.
 If ns is provided, counts only items from the specified namespaces.

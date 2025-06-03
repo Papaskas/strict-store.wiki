@@ -4,7 +4,7 @@
 
 > **createKey**\<`T`\>(`ns`, `name`, `storeType`): [`StoreKey`](../wiki/TypeAlias.StoreKey)\<`T`\>
 
-Defined in: [strict-store.ts:509](https://github.com/Papaskas/strict-store/blob/fb27eb46b13307a9512249d446c55a9481b989c0/src/strict-store.ts#L509)
+Defined in: [strict-store.ts:509](https://github.com/Papaskas/strict-store/blob/dd56db97870b7157558ceb43a3361637760cee01/src/strict-store.ts#L509)
 
 Creates a type-safe store name object for use with strictStore.
 

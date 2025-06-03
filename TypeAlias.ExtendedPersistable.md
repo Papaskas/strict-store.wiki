@@ -4,7 +4,7 @@
 
 > **ExtendedPersistable** = `Set`\<[`Persistable`](../wiki/TypeAlias.Persistable)\> \| `Map`\<[`Persistable`](../wiki/TypeAlias.Persistable), [`Persistable`](../wiki/TypeAlias.Persistable)\> \| `bigint` \| `TypedArray`
 
-Defined in: [types.ts:27](https://github.com/Papaskas/strict-store/blob/fb27eb46b13307a9512249d446c55a9481b989c0/src/types.ts#L27)
+Defined in: [types.ts:27](https://github.com/Papaskas/strict-store/blob/dd56db97870b7157558ceb43a3361637760cee01/src/types.ts#L27)
 
 Extends the set of storable values to include certain advanced JavaScript types.
 
