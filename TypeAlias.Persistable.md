@@ -4,7 +4,7 @@
 
 > **Persistable** = [`BasicPersistable`](../wiki/TypeAlias.BasicPersistable) \| [`ExtendedPersistable`](../wiki/TypeAlias.ExtendedPersistable)
 
-Defined in: [types.ts:10](https://github.com/Papaskas/strict-store/blob/dd56db97870b7157558ceb43a3361637760cee01/src/types.ts#L10)
+Defined in: [types.ts:10](https://github.com/Papaskas/strict-store/blob/c14fb4551ac46b3a225ef0813445f924f4808a91/src/types.ts#L10)
 
 Represents all value types that can be safely stored in StrictStore.
 This includes both primitive JavaScript values and a set of supported complex types.

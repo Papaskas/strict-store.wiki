@@ -4,7 +4,7 @@
 
 > **StoreKey**\<`T`\> = `object`
 
-Defined in: [types.ts:67](https://github.com/Papaskas/strict-store/blob/dd56db97870b7157558ceb43a3361637760cee01/src/types.ts#L67)
+Defined in: [types.ts:67](https://github.com/Papaskas/strict-store/blob/c14fb4551ac46b3a225ef0813445f924f4808a91/src/types.ts#L67)
 
 Defines a type-safe storage name structure for `StrictStore` operations.
 
@@ -38,7 +38,7 @@ Concrete serializable type for this storage entry
 
 > `readonly` **\_\_type**: `T`
 
-Defined in: [types.ts:71](https://github.com/Papaskas/strict-store/blob/dd56db97870b7157558ceb43a3361637760cee01/src/types.ts#L71)
+Defined in: [types.ts:71](https://github.com/Papaskas/strict-store/blob/c14fb4551ac46b3a225ef0813445f924f4808a91/src/types.ts#L71)
 
 ***
 
@@ -46,7 +46,7 @@ Defined in: [types.ts:71](https://github.com/Papaskas/strict-store/blob/dd56db97
 
 > `readonly` **name**: `string`
 
-Defined in: [types.ts:69](https://github.com/Papaskas/strict-store/blob/dd56db97870b7157558ceb43a3361637760cee01/src/types.ts#L69)
+Defined in: [types.ts:69](https://github.com/Papaskas/strict-store/blob/c14fb4551ac46b3a225ef0813445f924f4808a91/src/types.ts#L69)
 
 ***
 
@@ -54,7 +54,7 @@ Defined in: [types.ts:69](https://github.com/Papaskas/strict-store/blob/dd56db97
 
 > `readonly` **ns**: `string`
 
-Defined in: [types.ts:68](https://github.com/Papaskas/strict-store/blob/dd56db97870b7157558ceb43a3361637760cee01/src/types.ts#L68)
+Defined in: [types.ts:68](https://github.com/Papaskas/strict-store/blob/c14fb4551ac46b3a225ef0813445f924f4808a91/src/types.ts#L68)
 
 ***
 
@@ -62,4 +62,4 @@ Defined in: [types.ts:68](https://github.com/Papaskas/strict-store/blob/dd56db97
 
 > `readonly` **storeType**: [`StoreType`](../wiki/TypeAlias.StoreType)
 
-Defined in: [types.ts:70](https://github.com/Papaskas/strict-store/blob/dd56db97870b7157558ceb43a3361637760cee01/src/types.ts#L70)
+Defined in: [types.ts:70](https://github.com/Papaskas/strict-store/blob/c14fb4551ac46b3a225ef0813445f924f4808a91/src/types.ts#L70)

@@ -1,4 +1,4 @@
-# strict-store v4.0.1
+# strict-store v4.2.0
 
 ## Classes
 
