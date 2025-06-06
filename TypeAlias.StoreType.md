@@ -4,7 +4,7 @@
 
 > **StoreType** = `"local"` \| `"session"`
 
-Defined in: [types.ts:96](https://github.com/Papaskas/strict-store/blob/413f8537bde607332531ca0354648fcea14bab70/src/types.ts#L96)
+Defined in: [types.ts:96](https://github.com/Papaskas/strict-store/blob/005a06d3f82e94e8aac24dc0a2b7c3ac0cf867ea/src/types.ts#L96)
 
 Specifies the type of web storage to use for persistence.
 

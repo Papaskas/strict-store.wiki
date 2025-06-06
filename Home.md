@@ -119,10 +119,10 @@ const appCount: number = StrictStore.size(['app']);
 StrictStore.clear();
 StrictStore.clear('app');
 
-// Iterate over all items
+// Iterate over all items or by namespace
 StrictStore.forEach((key, value) => {
   console.log(key, value);
-});
+}, ['app']);
 
 // Listen for changes keys or ns
 const unsubscribe = StrictStore.onChange((key, oldValue, newValue) => {
@@ -162,7 +162,7 @@ strictStore
   .size(ns?: string[]): number; // Get the number of items, optionally filtered by namespace
   .clear(namespace?: string[]): void; // Remove all items, optionally filtered by namespace
   .merge<T>(key: StoreKey<T>, partial: DeepPartial<T>): void; // Merge a partial object into an existing stored object
-  .forEach<T>(callback: (key: string, value: T) => void): void; // Iterate over all key-value pairs, optionally filtered by namespace
+  .forEach<T>(callback: (key: string, value: T) => void, ns?: string[]): void; // Iterate over all key-value pairs, optionally filtered by namespace
   .onChange(
     callback: (key, oldValue, newValue) => void,
     target?: StoreKey<unknown>[] | string[],
@@ -203,6 +203,15 @@ strictStore.save(userKey, {
   settings: { darkMode: true }
 }); // Structure is type-checked
 ```
+
+## ⚠️ Key Isolation
+
+Strict Store **only works with keys created via the `createKey` function**.  
+Each key is automatically prefixed with a unique namespace, and the library only interacts with keys that have this prefix in `localStorage` or `sessionStorage`.
+
+Keys created outside of Strict Store, or without the appropriate prefix, are **not visible** to the library and will not be processed.
+
+This ensures data isolation and prevents accidental conflicts with other libraries or custom code that uses storage directly.
 
 ## 🚧 Limitations
 
