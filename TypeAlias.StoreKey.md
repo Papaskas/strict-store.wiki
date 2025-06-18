@@ -4,7 +4,7 @@
 
 > **StoreKey**\<`T`\> = `object`
 
-Defined in: [types.ts:67](https://github.com/Papaskas/strict-store/blob/005a06d3f82e94e8aac24dc0a2b7c3ac0cf867ea/src/types.ts#L67)
+Defined in: [types.ts:67](https://github.com/Papaskas/strict-store/blob/fdf86d197f950daec63bde328bc677e33167389e/src/types.ts#L67)
 
 Defines a type-safe storage name structure for `StrictStore` operations.
 
@@ -26,11 +26,9 @@ Acceptable types for key
 
 ## Type Parameters
 
-### T
-
-`T` *extends* [`Persistable`](../wiki/TypeAlias.Persistable)
-
-Concrete serializable type for this storage entry
+| Type Parameter | Description |
+| ------ | ------ |
+| `T` *extends* [`Persistable`](../wiki/TypeAlias.Persistable) | Concrete serializable type for this storage entry |
 
 ## Properties
 
@@ -38,7 +36,7 @@ Concrete serializable type for this storage entry
 
 > `readonly` **\_\_type**: `T`
 
-Defined in: [types.ts:71](https://github.com/Papaskas/strict-store/blob/005a06d3f82e94e8aac24dc0a2b7c3ac0cf867ea/src/types.ts#L71)
+Defined in: [types.ts:71](https://github.com/Papaskas/strict-store/blob/fdf86d197f950daec63bde328bc677e33167389e/src/types.ts#L71)
 
 ***
 
@@ -46,7 +44,7 @@ Defined in: [types.ts:71](https://github.com/Papaskas/strict-store/blob/005a06d3
 
 > `readonly` **name**: `string`
 
-Defined in: [types.ts:69](https://github.com/Papaskas/strict-store/blob/005a06d3f82e94e8aac24dc0a2b7c3ac0cf867ea/src/types.ts#L69)
+Defined in: [types.ts:69](https://github.com/Papaskas/strict-store/blob/fdf86d197f950daec63bde328bc677e33167389e/src/types.ts#L69)
 
 ***
 
@@ -54,7 +52,7 @@ Defined in: [types.ts:69](https://github.com/Papaskas/strict-store/blob/005a06d3
 
 > `readonly` **ns**: `string`
 
-Defined in: [types.ts:68](https://github.com/Papaskas/strict-store/blob/005a06d3f82e94e8aac24dc0a2b7c3ac0cf867ea/src/types.ts#L68)
+Defined in: [types.ts:68](https://github.com/Papaskas/strict-store/blob/fdf86d197f950daec63bde328bc677e33167389e/src/types.ts#L68)
 
 ***
 
@@ -62,4 +60,4 @@ Defined in: [types.ts:68](https://github.com/Papaskas/strict-store/blob/005a06d3
 
 > `readonly` **storeType**: [`StoreType`](../wiki/TypeAlias.StoreType)
 
-Defined in: [types.ts:70](https://github.com/Papaskas/strict-store/blob/005a06d3f82e94e8aac24dc0a2b7c3ac0cf867ea/src/types.ts#L70)
+Defined in: [types.ts:70](https://github.com/Papaskas/strict-store/blob/fdf86d197f950daec63bde328bc677e33167389e/src/types.ts#L70)
