@@ -4,7 +4,7 @@
 [![license](https://img.shields.io/npm/l/strict-store?v=2)](https://github.com/Papaskas/strict-store/blob/main/LICENSE)
 [![Bundle Size](https://img.shields.io/bundlephobia/min/strict-store)](https://bundlephobia.com/package/strict-store)
 
-A **type-safe** wrapper around localStorage and sessionStorage with TypeScript support, namespace isolation, and automatic serialization.
+> 📝 **Strict Store** — Strongly typed wrapper for localStorage and sessionStorage with namespace isolation and automatic serialization.
 
 ## ✨ Features
 - 🛡 **Full Type Safety** — Compile-time type checking for all operations
@@ -70,8 +70,8 @@ StrictStore.save(counterKey, 42); // OK
 Choose between localStorage (persistent) and sessionStorage (tab-specific):
 
 ```typescript
-const localKey = createKey(..., 'local');
-const sessionKey = createKey(..., 'session');
+const localKey = createKey( , , 'local');
+const sessionKey = createKey( , , 'session');
 ```
 
 ##  🚀 Quick start
@@ -90,7 +90,7 @@ StrictStore.saveBatch([ // Batch operations
   [langKey, 'en']
 ]);
 
-// Merge (partial update)
+// Merge partial object (⚠️ cannot initialize, only update existing object)
 StrictStore.merge(userKey, { name: 'New Name' });
 
 const themeValue: 'light' | 'dark' | null = StrictStore.get(themeKey); // Retrieve with correct type inference
@@ -125,7 +125,7 @@ StrictStore.forEach((key, value) => {
 }, ['app']);
 
 // Listen for changes keys or ns
-const unsubscribe = StrictStore.onChange((key, oldValue, newValue) => {
+const unsubscribe = StrictStore.onChange((key, newValue, oldValue) => {
   // ...
 }, [themeKey]); // keys or ns
 
@@ -147,26 +147,53 @@ unsubscribe();
   ): StoreKey<T>
 ```
 
-### 🛠️ strictStore methods
+### 🛠️ StrictStore methods
 ```typescript
-strictStore
-  .get<T>(key: StoreKey<T>): T | null; // Retrieve a value by key.
-  .pick<T>(keys: StoreKey<T>[]): (T | null)[]; // Retrieve multiple values by keys.
-  .entries<T>(namespace?: string): { key: string, value: T }[]; // Retrieve all items or by namespace
-  .keys(ns?: string[]): keys[]; // Get all keys or by a namespace
-  .save<T>(key: StoreKey<T>, value: T): void; // Save a value by key
-  .saveBatch<T>(entries: [StoreKey<T>, T][]): void; // Save multiple key-value pairs at once
-  .remove<T>(key: StoreKey<T>[]): void; // Remove one or more keys.
-  .has<T>(key: StoreKey<T>): boolean; // Check if key exist
-  .has<T>(key: StoreKey<T>[]): boolean[]; // Check if keys exist
-  .size(ns?: string[]): number; // Get the number of items, optionally filtered by namespace
-  .clear(namespace?: string[]): void; // Remove all items, optionally filtered by namespace
-  .merge<T>(key: StoreKey<T>, partial: DeepPartial<T>): void; // Merge a partial object into an existing stored object
-  .forEach<T>(callback: (key: string, value: T) => void, ns?: string[]): void; // Iterate over all key-value pairs, optionally filtered by namespace
+StrictStore
+  .get<T extends Persistable>(key: StoreKey<T>): T | null
+  // Retrieve a value by key
+  
+  .pick<const K extends readonly StoreKey<Persistable>[]>(
+    keys: K
+  ): { [I in keyof K]: K[I] extends StoreKey<infer T> ? T | null : never }
+  // Retrieve multiple values, preserving tuple typing
+
+  .entries(ns?: string[]): { key: StoreKey<Persistable>, value: Persistable }[]
+  // Retrieve all items or filter by namespaces
+
+  .keys(ns?: string[]): StoreKey<Persistable>[]
+  // Get all keys as StoreKey objects
+
+  .save<T extends StoreKey<Persistable>>(key: T, value: T['__type']): void
+  // Save a value
+
+  .saveBatch(entries: [StoreKey<Persistable>, Persistable][]): void
+  // Save multiple pairs
+
+  .remove(keys: StoreKey<Persistable>[]): void
+  // Remove keys
+
+  .has(key: StoreKey<Persistable>): boolean
+  .has(keys: StoreKey<Persistable>[]): boolean[]
+  // Check existence
+
+  .size(ns?: string[]): number
+  // Count items
+
+  .clear(ns?: string[]): void
+  // Clear items (empty array = NO-OP)
+
+  .merge<T extends Record<string, Persistable>>(key: StoreKey<T>, partial: DeepPartial<T>): void
+  // Merge partial object (⚠️ cannot initialize, only update existing object)
+
+  .forEach(callback: (key: StoreKey<Persistable>, value: Persistable) => void, ns?: string[]): void
+  // Iterate over pairs
+
   .onChange(
-    callback: (key, oldValue, newValue) => void,
-    target?: StoreKey<unknown>[] | string[],
-  ): () => void; // Subscribe to storage changes. Returns an unsubscribe function.
+    callback: (key: StoreKey<Persistable>, newValue: Persistable, oldValue: Persistable) => void,
+    target?: StoreKey<Persistable>[] | string[],
+  ): () => void
+  // Subscribe to storage changes (returns unsubscribe)
 ```
 
 ### 🧩 Complex type examples
@@ -179,7 +206,7 @@ const tagsKey = createKey<string[]>(
   'tags',
 );
 
-strictStore.save(tagsKey, ['ts', 'storage', 'util']); // string[] preserved
+StrictStore.save(tagsKey, ['ts', 'storage', 'util']); // string[] preserved
 ```
 
 **Objects:**
@@ -197,7 +224,7 @@ const userKey = createKey<User>(
   'user',
 );
 
-strictStore.save(userKey, {
+StrictStore.save(userKey, {
   id: 1,
   name: 'Alex',
   settings: { darkMode: true }
@@ -209,7 +236,7 @@ strictStore.save(userKey, {
 Strict Store **only works with keys created via the `createKey` function**.  
 Each key is automatically prefixed with a unique namespace, and the library only interacts with keys that have this prefix in `localStorage` or `sessionStorage`.
 
-Keys created outside of Strict Store, or without the appropriate prefix, are **not visible** to the library and will not be processed.
+Keys created outside Strict Store, or without the appropriate prefix, are **not visible** to the library and will not be processed.
 
 This ensures data isolation and prevents accidental conflicts with other libraries or custom code that uses storage directly.
 

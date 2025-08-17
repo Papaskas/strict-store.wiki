@@ -4,7 +4,7 @@
 
 > **BasicPersistable** = `string` \| `null` \| \{[`key`: `string`]: [`Persistable`](../wiki/TypeAlias.Persistable); \} \| [`Persistable`](../wiki/TypeAlias.Persistable)[] \| `number` \| `boolean`
 
-Defined in: [types.ts:48](https://github.com/Papaskas/strict-store/blob/fdf86d197f950daec63bde328bc677e33167389e/src/types.ts#L48)
+Defined in: [types.ts:48](https://github.com/Papaskas/strict-store/blob/0f4102fa90f82fd510fb1cbc44036cf81c273d33/src/types.ts#L48)
 
 Covers all standard JavaScript primitive types and their serializable containers.
 
