@@ -1,34 +1,38 @@
-[strict-store](../wiki/globals) / StoreType
+[strict-store](../wiki/modules) / domain/entities/core/persistence-type.entity
 
-# Type Alias: StoreType
+# domain/entities/core/persistence-type.entity
 
-> **StoreType** = `"local"` \| `"session"`
+## Type Aliases
 
-Defined in: [types.ts:96](https://github.com/Papaskas/strict-store/blob/0f4102fa90f82fd510fb1cbc44036cf81c273d33/src/types.ts#L96)
+### PersistenceType
+
+> **PersistenceType** = `"local"` \| `"session"`
+
+Defined in: [domain/entities/core/persistence-type.entity.ts:23](https://github.com/Papaskas/strict-store/blob/911db4d890e55b7a14929da511549ce559529a15/src/domain/entities/core/persistence-type.entity.ts#L23)
 
 Specifies the type of web storage to use for persistence.
 
-## Param
+#### Param
 
 Uses `localStorage` for persistent storage:
   - Data persists across browser sessions
   - Available until explicitly cleared
   - Storage limit typically ~5-10MB per domain
 
-## Param
+#### Param
 
 Uses `sessionStorage` for temporary storage:
   - Data cleared when tab/browser closes
   - Scoped to current browsing session
   - Useful for sensitive/short-lived data
 
-## Remarks
+#### Remarks
 
 - Defaults to 'local' when not specified
 - Consider security implications when choosing storage type
 - Session storage prevents "ghost logins" when tabs are closed
 
-## See
+#### See
 
  - [MDN Web Storage API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API)
- - [createKey](../wiki/Function.createKey) for usage with store keys
+ - createKey for usage with store keys
